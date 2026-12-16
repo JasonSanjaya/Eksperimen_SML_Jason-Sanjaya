@@ -3,17 +3,23 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['wine_raw.csv', 'preprocessing/automate_Jason-Sanjaya.py', '.github/workflows/preprocessing.yml', 'requirements.txt']
+    paths:
+      [
+        "wine_raw.csv",
+        "preprocessing/automate_Jason-Sanjaya.py",
+        ".github/workflows/preprocessing.yml",
+        "requirements.txt",
+      ]
 permissions:
   contents: write
 jobs:
   preprocess:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12.7'
+          python-version: "3.12.7"
       - run: pip install numpy==1.26.4 pandas==2.2.3
       - run: python preprocessing/automate_Jason-Sanjaya.py
       - uses: actions/upload-artifact@v4
